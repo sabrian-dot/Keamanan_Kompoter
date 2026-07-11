@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riwayat Transaksi</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container wide">
+        <h2>Log Riwayat Transaksi Keuangan</h2>
+
+        <div class="saldo-box">
+            <span class="saldo-title">Sisa Saldo Saat Ini:</span>
+            <span class="saldo-amount">Rp {{ "{:,.0f}".format(saldo).replace(",", ".") }}</span>
+        </div>
+
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            <div class="alert success shadow-sm">
+                {{ messages[0] }}
+            </div>
+          {% endif %}
+        {% endwith %}
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID Transaksi</th>
+                    <th>Penerima</th>
+                    <th>Nominal</th>
+                    <th>Tingkat Keamanan</th>
+                    <th>Sisa Saldo</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if transaksi %}
+                    {% for t in transaksi %}
+                    <tr>
+                        <td>{{ t.id }}</td>
+                        <td>{{ t.penerima }}</td>
+                        <td>{{ t.nominal }}</td>
+                        <td><span class="badge">{{ t.status }}</span></td>
+                        <td style="font-weight: bold; color: #2c5282;">{{ t.sisa_saldo }}</td>
+                    </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="5" style="text-align: center; color: #888;">Belum ada transaksi yang tercatat.</td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+
+        <br>
+        <a href="/" class="btn-kembali">← Kembali ke Form Utama</a>
+    </div>
+</body>
+</html>

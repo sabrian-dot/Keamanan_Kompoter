@@ -1,0 +1,188 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f6f9;
+    color: #333;
+    margin: 0;
+    padding: 40px 20px;
+}
+
+.container {
+    max-width: 500px;
+    background: #ffffff;
+    margin: 0 auto;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.container.wide {
+    max-width: 850px;
+}
+
+h2 {
+    text-align: center;
+    color: #1a365d;
+    margin-bottom: 20px;
+}
+
+.saldo-box {
+    background: linear-gradient(135deg, #1a365d 0%, #2a4365 100%);
+    color: white;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.saldo-title {
+    display: block;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.8;
+}
+
+.saldo-amount {
+    display: block;
+    font-size: 24px;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #2d3748;
+}
+
+input[type="text"], input[type="number"] {
+    width: 100%;
+    padding: 12px;
+    box-sizing: border-box;
+    border: 1px solid #cbd5e0;
+    border-radius: 6px;
+    font-size: 14px;
+    background-color: #fff;
+    transition: all 0.3s;
+}
+
+input:focus {
+    border-color: #3182ce;
+    outline: none;
+}
+
+input.locked {
+    background-color: #e2e8f0;
+    color: #4a5568;
+    border-color: #cbd5e0;
+    cursor: not-allowed;
+    font-weight: bold;
+}
+
+.radio-group {
+    background: #edf2f7;
+    padding: 12px;
+    border-radius: 6px;
+}
+
+.radio-group label {
+    display: block;
+    cursor: pointer;
+    font-weight: normal;
+    margin-bottom: 5px;
+}
+
+.radio-group label:last-child {
+    margin-bottom: 0;
+}
+
+button.btn-kirim {
+    width: 100%;
+    background-color: #3182ce;
+    color: white;
+    border: none;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+button.btn-kirim:hover {
+    background-color: #2b6cb0;
+}
+
+a.link-riwayat {
+    display: block;
+    text-align: center;
+    color: #3182ce;
+    text-decoration: none;
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+a.link-riwayat:hover {
+    text-decoration: underline;
+}
+
+.btn-kembali {
+    display: inline-block;
+    background: #718096;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 6px;
+    text-decoration: none;
+}
+.btn-kembali:hover {
+    background: #4a5568;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+th {
+    background-color: #ebf8ff;
+    color: #2b6cb0;
+}
+
+.badge {
+    background: #feebc8;
+    color: #c05621;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.alert {
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: 500;
+}
+
+.alert.success {
+    background-color: #c6f6d5;
+    color: #22543d;
+}
+
+.alert.error {
+    background-color: #fed7d7;
+    color: #742a2a;
+}

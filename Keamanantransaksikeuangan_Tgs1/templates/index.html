@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Keamanan Transaksi</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>Simulasi Keamanan Transaksi</h2>
+
+        <!-- Menampilkan Informasi Saldo Saat Ini -->
+        <div class="saldo-box">
+            <span class="saldo-title">Sisa Saldo Anda:</span>
+            <span class="saldo-amount">Rp {{ "{:,.0f}".format(saldo).replace(",", ".") }}</span>
+        </div>
+
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            <div class="alert error shadow-sm">
+                {{ messages[0] }}
+            </div>
+          {% endif %}
+        {% endwith %}
+
+        <form action="/proses_transaksi" method="POST">
+            <!-- Pilihan Mode Keamanan -->
+            <div class="form-group">
+                <label>Pilih Mode Keamanan:</label>
+                <div class="radio-group">
+                    <label>
+                        <input type="radio" name="keamanan" value="biasa" checked onclick="setKeamanan('biasa')"> 
+                        Keamanan Biasa (Bisa Edit)
+                    </label>
+                    <label>
+                        <input type="radio" name="keamanan" value="tinggi" onclick="setKeamanan('tinggi')"> 
+                        Keamanan Tinggi (Terkunci/Read-Only)
+                    </label>
+                </div>
+            </div>
+
+            <!-- Input Form -->
+            <div class="form-group">
+                <label for="id_transaksi">ID Transaksi:</label>
+                <input type="text" id="id_transaksi" name="id_transaksi" value="TX-2026-001" readonly>
+            </div>
+
+            <div class="form-group">
+                <label for="penerima">Rekening Penerima:</label>
+                <input type="text" id="penerima" name="penerima" placeholder="Masukkan nomor rekening">
+            </div>
+
+            <div class="form-group">
+                <label for="nominal">Nominal Transaksi (Rp):</label>
+                <input type="number" id="nominal" name="nominal" placeholder="Contoh: 50000">
+            </div>
+
+            <button type="submit" class="btn-kirim">Proses Transaksi</button>
+        </form>
+
+        <br>
+        <a href="/riwayat" class="link-riwayat">Lihat Riwayat Transaksi →</a>
+    </div>
+
+    <script>
+        function setKeamanan(mode) {
+            const inputPenerima = document.getElementById('penerima');
+            const inputNominal = document.getElementById('nominal');
+
+            if (mode === 'tinggi') {
+                // Sesuai aturan dosen: Isi otomatis terkunci dan tidak bisa diubah
+                inputPenerima.value = "999-SECURE-BANK";
+                inputNominal.value = "10000000"; // 10 Juta otomatis
+
+                inputPenerima.readOnly = true;
+                inputNominal.readOnly = true;
+
+                inputPenerima.classList.add('locked');
+                inputNominal.classList.add('locked');
+            } else {
+                // Keamanan biasa: Bebas diatur masing-masing user
+                inputPenerima.value = "";
+                inputNominal.value = "";
+
+                inputPenerima.readOnly = false;
+                inputNominal.readOnly = false;
+
+                inputPenerima.classList.remove('locked');
+                inputNominal.classList.remove('locked');
+            }
+        }
+    </script>
+</body>
+</html>
